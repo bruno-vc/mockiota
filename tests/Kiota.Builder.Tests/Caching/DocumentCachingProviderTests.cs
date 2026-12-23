@@ -352,7 +352,7 @@ public sealed class DocumentCachingProviderTests : IDisposable
         var session = Path.Join(shared, "session");
         var temporaryRoot = Path.Join(session, "temp");
         Directory.CreateDirectory(temporaryRoot);
-        string? outsideSentinel = null;
+        string outsideSentinel = null;
         if (OperatingSystem.IsWindows())
         {
             var info = new DirectoryInfo(shared);
@@ -425,7 +425,7 @@ public sealed class DocumentCachingProviderTests : IDisposable
         else
             File.SetUnixFileMode(shared, TokenCacheSecurity.DirectoryMode | UnixFileMode.OtherWrite | UnixFileMode.OtherExecute);
 
-        string? outside = null;
+        string outside = null;
         if (swapAncestor)
         {
             var displaced = Path.Join(shared, "displaced");
